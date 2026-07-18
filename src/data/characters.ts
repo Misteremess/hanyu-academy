@@ -1,0 +1,75 @@
+import type { HanziChar, HskLevel, Tone } from "@/types";
+
+function c(
+  id: string,
+  char: string,
+  pinyin: string,
+  tone: Tone,
+  meaning: string,
+  strokes: number,
+  radical: string,
+  radicalMeaning: string,
+  components: string[],
+  hsk: HskLevel,
+  words: string[],
+  extras: Partial<HanziChar> = {}
+): HanziChar {
+  return { id, char, pinyin, tone, meaning, strokes, radical, radicalMeaning, components, hsk, words, ...extras };
+}
+
+export const CHARACTERS: HanziChar[] = [
+  c("c-yi", "一", "yī", 1, "uno", 1, "一", "uno", ["一"], 1, ["yi1"], { mnemonic: "Un solo trazo horizontal: el número uno." }),
+  c("c-er", "二", "èr", 4, "dos", 2, "二", "dos", ["一", "一"], 1, ["er4"], { mnemonic: "Dos trazos horizontales: el número dos." }),
+  c("c-san", "三", "sān", 1, "tres", 3, "一", "uno", ["一", "二"], 1, ["san1"], { mnemonic: "Tres trazos horizontales." }),
+  c("c-shi", "十", "shí", 2, "diez", 2, "十", "diez", ["一", "丨"], 1, ["shi2"], { mnemonic: "Una cruz: las dos manos completas, diez dedos." }),
+  c("c-ren", "人", "rén", 2, "persona", 2, "人", "persona", ["人"], 1, ["ren2"], { mnemonic: "Una persona caminando con las piernas abiertas.", similar: ["入", "八"] }),
+  c("c-da", "大", "dà", 4, "grande", 3, "大", "grande", ["人", "一"], 1, ["da4"], { mnemonic: "Una persona con los brazos extendidos: algo grande.", similar: ["太", "天"] }),
+  c("c-xiao", "小", "xiǎo", 3, "pequeño", 3, "小", "pequeño", ["小"], 1, ["xiao3"], { mnemonic: "Tres trazos pequeños que se separan." }),
+  c("c-tian", "天", "tiān", 1, "cielo, día", 4, "大", "grande", ["一", "大"], 1, ["jintian", "mingtian", "tianqi"], { mnemonic: "Lo que está por encima de lo grande: el cielo.", similar: ["大", "夫"] }),
+  c("c-ri", "日", "rì", 4, "sol, día", 4, "日", "sol", ["日"], 1, ["shengri"], { mnemonic: "Un sol estilizado: un círculo que se volvió rectángulo.", similar: ["曰", "目"] }),
+  c("c-yue", "月", "yuè", 4, "luna, mes", 4, "月", "luna", ["月"], 1, ["liu4"], { mnemonic: "Una luna creciente con dos trazos internos." }),
+  c("c-shan", "山", "shān", 1, "montaña", 3, "山", "montaña", ["山"], 1, [], { mnemonic: "Tres picos de una montaña." }),
+  c("c-shui", "水", "shuǐ", 3, "agua", 4, "水", "agua", ["水"], 1, ["shui3"], { mnemonic: "Una corriente central con salpicaduras a los lados." }),
+  c("c-huo", "火", "huǒ", 3, "fuego", 4, "火", "fuego", ["火"], 1, [], { mnemonic: "Una llama con chispas a los lados.", similar: ["人"] }),
+  c("c-mu", "木", "mù", 4, "árbol, madera", 4, "木", "árbol", ["木"], 1, [], { mnemonic: "Un árbol con tronco, ramas y raíces.", similar: ["本", "术"] }),
+  c("c-kou", "口", "kǒu", 3, "boca", 3, "口", "boca", ["口"], 1, [], { mnemonic: "Una boca abierta, cuadrada y simple.", similar: ["日", "囗"] }),
+  c("c-shou", "手", "shǒu", 3, "mano", 4, "手", "mano", ["手"], 1, [], { mnemonic: "Una mano con los dedos extendidos." }),
+  c("c-xin", "心", "xīn", 1, "corazón", 4, "心", "corazón", ["心"], 1, [], { mnemonic: "Un corazón con tres gotas de sangre." }),
+  c("c-men", "门", "mén", 2, "puerta", 3, "门", "puerta", ["门"], 1, [], { traditional: "門", mnemonic: "El marco de una puerta de doble hoja." }),
+  c("c-wo", "我", "wǒ", 3, "yo", 7, "戈", "lanza", ["手", "戈"], 1, ["wo3"], { mnemonic: "Una mano sosteniendo una lanza: defiendo lo mío, yo." }),
+  c("c-ni", "你", "nǐ", 3, "tú", 7, "亻", "persona", ["亻", "尔"], 1, ["ni3"], { mnemonic: "El radical de persona junto a 尔: la persona a la que hablas." }),
+  c("c-ta", "他", "tā", 1, "él", 5, "亻", "persona", ["亻", "也"], 1, ["ta1"], { similar: ["她", "地"], mnemonic: "Persona + 也: otra persona, él." }),
+  c("c-tanv", "她", "tā", 1, "ella", 6, "女", "mujer", ["女", "也"], 1, ["ta1f"], { similar: ["他"], mnemonic: "Mujer + 也: ella." }),
+  c("c-hao", "好", "hǎo", 3, "bueno", 6, "女", "mujer", ["女", "子"], 1, ["hao3"], { mnemonic: "Una madre con su hijo: lo bueno." }),
+  c("c-nv", "女", "nǚ", 3, "mujer", 3, "女", "mujer", ["女"], 1, [], { mnemonic: "Figura de una mujer sentada." }),
+  c("c-zi", "子", "zǐ", 3, "hijo, niño", 3, "子", "niño", ["子"], 1, ["mingzi"], { mnemonic: "Un bebé envuelto con los brazos abiertos." }),
+  c("c-ma", "妈", "mā", 1, "mamá", 6, "女", "mujer", ["女", "马"], 1, ["mama"], { traditional: "媽", mnemonic: "Mujer + caballo (mǎ, que da el sonido): mamá." }),
+  c("c-shide", "是", "shì", 4, "ser", 9, "日", "sol", ["日", "正"], 1, ["shi4"], { mnemonic: "El sol sobre lo correcto: lo que es." }),
+  c("c-bu", "不", "bù", 4, "no", 4, "一", "uno", ["不"], 1, ["bu4"], { mnemonic: "Un pájaro que no puede volar hacia el cielo: negación." }),
+  c("c-you", "有", "yǒu", 3, "tener", 6, "月", "luna", ["𠂇", "月"], 1, ["you3"], { mnemonic: "Una mano sujetando carne: poseer." }),
+  c("c-zhong", "中", "zhōng", 1, "centro", 4, "丨", "línea", ["口", "丨"], 1, ["zhongguo"], { mnemonic: "Una flecha atravesando el centro de una diana." }),
+  c("c-guo", "国", "guó", 2, "país", 8, "囗", "recinto", ["囗", "玉"], 1, ["zhongguo"], { traditional: "國", mnemonic: "Jade (riqueza) dentro de una muralla: un país." }),
+  c("c-ai", "爱", "ài", 4, "amar", 10, "爪", "garra", ["爪", "冖", "友"], 1, ["ai4"], { traditional: "愛", mnemonic: "Una mano que cuida y ofrece amistad: amar." }),
+  c("c-chi", "吃", "chī", 1, "comer", 6, "口", "boca", ["口", "乞"], 1, ["chi1"], { mnemonic: "Una boca que pide: comer." }),
+  c("c-he", "喝", "hē", 1, "beber", 12, "口", "boca", ["口", "曷"], 1, ["he1"], { mnemonic: "La boca junto a 曷: beber." }),
+  c("c-cha", "茶", "chá", 2, "té", 9, "艹", "hierba", ["艹", "人", "木"], 1, ["cha2"], { mnemonic: "Una persona entre hierbas y árboles: recogiendo té." }),
+  c("c-shu", "书", "shū", 1, "libro", 4, "乙", "segundo", ["书"], 1, ["shu1"], { traditional: "書", mnemonic: "Un pincel escribiendo: el libro." }),
+  c("c-xue", "学", "xué", 2, "estudiar", 8, "子", "niño", ["⺍", "冖", "子"], 1, ["xue2", "xuesheng", "xuexiao"], { traditional: "學", mnemonic: "Un niño bajo un techo aprendiendo." }),
+  c("c-sheng", "生", "shēng", 1, "nacer, vida", 5, "生", "vida", ["生"], 1, ["xuesheng", "shengri"], { mnemonic: "Una planta brotando de la tierra: la vida." }),
+  c("c-lao", "老", "lǎo", 3, "viejo", 6, "老", "viejo", ["老"], 1, ["laoshi"], { mnemonic: "Un anciano con bastón." }),
+  c("c-shi4", "师", "shī", 1, "maestro", 6, "巾", "tela", ["刂", "师"], 1, ["laoshi"], { traditional: "師", mnemonic: "El que guía a muchos: maestro." }),
+  c("c-shuo", "说", "shuō", 1, "hablar", 9, "讠", "palabra", ["讠", "兑"], 1, ["shuo1"], { traditional: "說", mnemonic: "El radical de palabra + 兑: hablar." }),
+  c("c-hua", "话", "huà", 4, "palabra, habla", 8, "讠", "palabra", ["讠", "舌"], 1, ["dianhua"], { traditional: "話", mnemonic: "Palabra + lengua: el habla." }),
+  c("c-kan", "看", "kàn", 4, "mirar", 9, "目", "ojo", ["手", "目"], 1, ["kan4"], { mnemonic: "Una mano sobre el ojo, como visera: mirar a lo lejos." }),
+  c("c-lai", "来", "lái", 2, "venir", 7, "木", "árbol", ["来"], 1, ["lai2"], { traditional: "來", mnemonic: "El trigo que llega: venir." }),
+  c("c-qu", "去", "qù", 4, "ir", 5, "厶", "privado", ["土", "厶"], 1, ["qu4"], { mnemonic: "Salir de un lugar: ir." }),
+  c("c-zai", "在", "zài", 4, "estar en", 6, "土", "tierra", ["才", "土"], 1, ["zai4", "xianzai", "zaijian"], { mnemonic: "Un brote sobre la tierra: existir en un lugar." }),
+  c("c-jia", "家", "jiā", 1, "casa", 10, "宀", "techo", ["宀", "豕"], 1, ["jia1"], { mnemonic: "Un cerdo bajo un techo: el hogar tradicional." }),
+  c("c-dian", "电", "diàn", 4, "electricidad", 5, "田", "campo", ["电"], 1, ["dianhua"], { traditional: "電", mnemonic: "Un rayo cayendo sobre un campo." }),
+  c("c-qian", "钱", "qián", 2, "dinero", 10, "钅", "metal", ["钅", "戋"], 1, ["qian2"], { traditional: "錢", mnemonic: "Metal + 戋: las monedas." }),
+  c("c-mai", "买", "mǎi", 3, "comprar", 6, "乙", "segundo", ["买"], 1, ["mai3"], { traditional: "買", mnemonic: "Recoger cosas con la cabeza llena de cuentas: comprar." }),
+];
+
+export function charById(id: string): HanziChar | undefined {
+  return CHARACTERS.find((c) => c.id === id);
+}

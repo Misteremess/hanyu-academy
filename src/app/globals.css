@@ -1,26 +1,322 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   HanYu Academy — design tokens
+   Six complete themes driven by data-theme on <html>.
+   --------------------------------------------------------------------------- */
+
+:root,
+[data-theme="scholar"] {
+  --bg: #f7f4ec;
+  --bg-raised: #fffdf7;
+  --bg-sunken: #efeadd;
+  --bg-hover: #ede8da;
+  --ink: #1a1714;
+  --ink-soft: #4a443c;
+  --ink-faint: #8a8276;
+  --line: #ddd5c4;
+  --line-strong: #c4baa4;
+  --accent: #b3382c;
+  --accent-strong: #93281e;
+  --accent-soft: #f3e0dc;
+  --accent-ink: #fffdf7;
+  --gold: #a8842c;
+  --jade: #3d7a5f;
+  --info: #3c6383;
+  --warn: #a8641e;
+  --danger: #a63226;
+  --success: #3d7a5f;
+  --seal: #b3382c;
+  --grid-line: #e5ddca;
+  --shadow: 0 1px 2px rgba(26, 23, 20, 0.05), 0 8px 24px -12px rgba(26, 23, 20, 0.12);
+  --radius: 0.625rem;
+  color-scheme: light;
+}
+
+[data-theme="ink"] {
+  --bg: #131210;
+  --bg-raised: #1c1a18;
+  --bg-sunken: #0d0c0b;
+  --bg-hover: #242220;
+  --ink: #ece8e1;
+  --ink-soft: #b5afa5;
+  --ink-faint: #766f64;
+  --line: #2d2a26;
+  --line-strong: #423e38;
+  --accent: #c8503f;
+  --accent-strong: #de6c5a;
+  --accent-soft: #33201c;
+  --accent-ink: #f8f3ec;
+  --gold: #c9a24a;
+  --jade: #5fa585;
+  --info: #6d9cbf;
+  --warn: #c98a45;
+  --danger: #d05a4b;
+  --success: #5fa585;
+  --seal: #c8503f;
+  --grid-line: #26231f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+[data-theme="jade"] {
+  --bg: #f1f3ee;
+  --bg-raised: #fbfcf9;
+  --bg-sunken: #e6eae2;
+  --bg-hover: #e4e9df;
+  --ink: #1c2420;
+  --ink-soft: #45524b;
+  --ink-faint: #7d8a82;
+  --line: #d3dbd1;
+  --line-strong: #b7c4b6;
+  --accent: #2e7359;
+  --accent-strong: #1f5c45;
+  --accent-soft: #dcebe2;
+  --accent-ink: #f7faf7;
+  --gold: #9d8434;
+  --jade: #2e7359;
+  --info: #3c6d83;
+  --warn: #a06a24;
+  --danger: #a4402f;
+  --success: #2e7359;
+  --seal: #a4402f;
+  --grid-line: #dfe6dc;
+  --shadow: 0 1px 2px rgba(28, 36, 32, 0.05), 0 8px 24px -12px rgba(28, 36, 32, 0.14);
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+
+[data-theme="midnight"] {
+  --bg: #0e1420;
+  --bg-raised: #161e2e;
+  --bg-sunken: #0a0f18;
+  --bg-hover: #1d2739;
+  --ink: #e4e9f2;
+  --ink-soft: #a7b2c5;
+  --ink-faint: #64708a;
+  --line: #232e44;
+  --line-strong: #34405c;
+  --accent: #5aa8c9;
+  --accent-strong: #7cc0dd;
+  --accent-soft: #16293a;
+  --accent-ink: #0a121c;
+  --gold: #c0a45c;
+  --jade: #5aab8c;
+  --info: #5aa8c9;
+  --warn: #c1934f;
+  --danger: #cf6156;
+  --success: #5aab8c;
+  --seal: #8f7bd0;
+  --grid-line: #1b2438;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+  --radius: 0.625rem;
+  color-scheme: dark;
+}
+
+[data-theme="paper"] {
+  --bg: #f5efe2;
+  --bg-raised: #fdf9ef;
+  --bg-sunken: #ece4d1;
+  --bg-hover: #ebe3d0;
+  --ink: #2b2317;
+  --ink-soft: #5c5240;
+  --ink-faint: #93876e;
+  --line: #dbd0b6;
+  --line-strong: #c3b593;
+  --accent: #8c4a2f;
+  --accent-strong: #713a24;
+  --accent-soft: #efdfd3;
+  --accent-ink: #fdf9ef;
+  --gold: #a8842c;
+  --jade: #5d7a4e;
+  --info: #4d6a7d;
+  --warn: #a8641e;
+  --danger: #a63226;
+  --success: #5d7a4e;
+  --seal: #b3382c;
+  --grid-line: #e2d7bd;
+  --shadow: 0 1px 3px rgba(43, 35, 23, 0.08);
+  --radius: 0.375rem;
+  color-scheme: light;
+}
+
+[data-theme="focus"] {
+  --bg: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f4f4f4;
+  --bg-hover: #efefef;
+  --ink: #111111;
+  --ink-soft: #3d3d3d;
+  --ink-faint: #757575;
+  --line: #e0e0e0;
+  --line-strong: #bdbdbd;
+  --accent: #111111;
+  --accent-strong: #000000;
+  --accent-soft: #ededed;
+  --accent-ink: #ffffff;
+  --gold: #6b6b6b;
+  --jade: #2f6d52;
+  --info: #2f5a78;
+  --warn: #8f5716;
+  --danger: #9e2f24;
+  --success: #2f6d52;
+  --seal: #b3382c;
+  --grid-line: #ececec;
+  --shadow: none;
+  --radius: 0.25rem;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-sunken: var(--bg-sunken);
+  --color-hover: var(--bg-hover);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold: var(--gold);
+  --color-jade: var(--jade);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-seal: var(--seal);
+  --font-serif: var(--font-serif-var), "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-sans: var(--font-sans-var), ui-sans-serif, system-ui, sans-serif;
+  --font-hanzi: var(--font-hanzi-var), "Kaiti SC", "Noto Sans SC", sans-serif;
+  --radius-app: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans-var), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Font-size scale set from settings */
+html[data-fontsize="sm"] { font-size: 14.5px; }
+html[data-fontsize="md"] { font-size: 16px; }
+html[data-fontsize="lg"] { font-size: 17.5px; }
+html[data-fontsize="xl"] { font-size: 19px; }
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001s !important;
+  transition-duration: 0.001s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+  }
+}
+
+/* Editorial serif headings */
+.font-display {
+  font-family: var(--font-serif-var), "Songti SC", Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.hanzi {
+  font-family: var(--font-hanzi-var), "Kaiti SC", "Noto Sans SC", sans-serif;
+}
+
+/* Tian Zi Ge writing grid */
+.tianzige {
+  background-color: var(--bg-raised);
+  border: 1.5px solid var(--line-strong);
+  position: relative;
+}
+.tianzige::before,
+.tianzige::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tianzige::before {
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+.tianzige::after {
+  background:
+    linear-gradient(45deg, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--grid-line) calc(50% - 0.5px), var(--grid-line) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+}
+
+/* Seal stamp mark */
+.seal-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seal);
+  color: var(--accent-ink);
+  font-family: var(--font-hanzi-var), "Kaiti SC", serif;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+/* Subtle rice-paper texture for light themes */
+[data-theme="scholar"] .paper-texture,
+[data-theme="paper"] .paper-texture,
+[data-theme="jade"] .paper-texture {
+  background-image: radial-gradient(var(--grid-line) 0.5px, transparent 0.5px);
+  background-size: 22px 22px;
+}
+
+/* Thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* Tone colors for pinyin */
+.tone-1 { color: var(--info); }
+.tone-2 { color: var(--jade); }
+.tone-3 { color: var(--gold); }
+.tone-4 { color: var(--danger); }
+.tone-0 { color: var(--ink-faint); }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.5s ease both;
+}
+
+@keyframes brush-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-brush-in {
+  animation: brush-in 0.35s ease both;
 }

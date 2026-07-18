@@ -1,0 +1,28 @@
+import type { Achievement } from "@/types";
+
+export const ACHIEVEMENTS: Achievement[] = [
+  { id: "first-lesson", title: "Primer trazo", description: "Completa tu primera lección.", seal: "始", category: "inicio", condition: { type: "lessons", value: 1 }, xp: 50 },
+  { id: "five-lessons", title: "Estudiante aplicado", description: "Completa 5 lecciones.", seal: "学", category: "inicio", condition: { type: "lessons", value: 5 }, xp: 100 },
+  { id: "fifteen-lessons", title: "Curso en marcha", description: "Completa 15 lecciones.", seal: "进", category: "inicio", condition: { type: "lessons", value: 15 }, xp: 200 },
+  { id: "streak-3", title: "Tres días seguidos", description: "Estudia 3 días consecutivos.", seal: "三", category: "constancia", condition: { type: "streak", value: 3 }, xp: 60 },
+  { id: "streak-7", title: "Primera semana completa", description: "Estudia 7 días consecutivos.", seal: "周", category: "constancia", condition: { type: "streak", value: 7 }, xp: 150 },
+  { id: "streak-30", title: "Un mes sin fallar", description: "Estudia 30 días consecutivos.", seal: "月", category: "constancia", condition: { type: "streak", value: 30 }, xp: 500 },
+  { id: "streak-100", title: "Cien días de tinta", description: "Estudia 100 días consecutivos.", seal: "百", category: "constancia", condition: { type: "streak", value: 100 }, xp: 1500 },
+  { id: "words-10", title: "Primeras palabras", description: "Aprende 10 palabras.", seal: "词", category: "vocabulario", condition: { type: "words", value: 10 }, xp: 50 },
+  { id: "words-50", title: "Vocabulario creciente", description: "Aprende 50 palabras.", seal: "语", category: "vocabulario", condition: { type: "words", value: 50 }, xp: 120 },
+  { id: "words-100", title: "Cien palabras", description: "Aprende 100 palabras.", seal: "言", category: "vocabulario", condition: { type: "words", value: 100 }, xp: 250 },
+  { id: "words-500", title: "Léxico sólido", description: "Aprende 500 palabras.", seal: "海", category: "vocabulario", condition: { type: "words", value: 500 }, xp: 800 },
+  { id: "char-1", title: "Primer carácter escrito", description: "Aprende tu primer carácter.", seal: "字", category: "caracteres", condition: { type: "characters", value: 1 }, xp: 40 },
+  { id: "char-25", title: "Escriba novel", description: "Aprende 25 caracteres.", seal: "笔", category: "caracteres", condition: { type: "characters", value: 25 }, xp: 120 },
+  { id: "char-50", title: "Cincuenta trazos", description: "Aprende 50 caracteres.", seal: "书", category: "caracteres", condition: { type: "characters", value: 50 }, xp: 200 },
+  { id: "char-100", title: "Cien caracteres", description: "Aprende 100 caracteres.", seal: "墨", category: "caracteres", condition: { type: "characters", value: 100 }, xp: 400 },
+  { id: "exam-1", title: "Primer examen aprobado", description: "Aprueba tu primera evaluación.", seal: "试", category: "hsk", condition: { type: "exams", value: 1 }, xp: 100 },
+  { id: "exam-5", title: "Evaluador constante", description: "Aprueba 5 evaluaciones.", seal: "考", category: "hsk", condition: { type: "exams", value: 5 }, xp: 300 },
+  { id: "hours-10", title: "Diez horas de estudio", description: "Acumula 10 horas de estudio.", seal: "十", category: "dedicacion", condition: { type: "hours", value: 10 }, xp: 150 },
+  { id: "hours-50", title: "Cincuenta horas", description: "Acumula 50 horas de estudio.", seal: "勤", category: "dedicacion", condition: { type: "hours", value: 50 }, xp: 500 },
+  { id: "hours-100", title: "Cien horas de estudio", description: "Acumula 100 horas de estudio.", seal: "恒", category: "dedicacion", condition: { type: "hours", value: 100 }, xp: 1000 },
+  { id: "games-1", title: "Primer desafío", description: "Completa tu primer minijuego.", seal: "戏", category: "habilidad", condition: { type: "games", value: 1 }, xp: 30 },
+  { id: "games-20", title: "Competidor", description: "Completa 20 partidas de minijuegos.", seal: "赛", category: "habilidad", condition: { type: "games", value: 20 }, xp: 200 },
+  { id: "xp-1000", title: "Mil puntos académicos", description: "Alcanza 1.000 XP.", seal: "千", category: "dedicacion", condition: { type: "xp", value: 1000 }, xp: 100 },
+  { id: "xp-5000", title: "Cinco mil puntos", description: "Alcanza 5.000 XP.", seal: "五", category: "dedicacion", condition: { type: "xp", value: 5000 }, xp: 300 },
+];
