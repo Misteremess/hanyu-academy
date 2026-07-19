@@ -1,8 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ArrowLeft, Brain, Volume2 } from "lucide-react";
 import { charById, CHARACTERS } from "@/data/characters";
 import { vocabById } from "@/data/vocabulary";
@@ -18,8 +18,7 @@ export default function CharDetailPage() {
   const char = charById(charId);
   const progress = useProgress();
   const settings = useSettings();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return null;
 
   if (!char) {

@@ -1,7 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import { LESSONS, UNITS, unitById } from "@/data/curriculum";
 import { useProgress } from "@/stores/progress";
@@ -10,8 +11,7 @@ import { Button, Card, ProgressBar, SectionHeader } from "@/components/ui";
 
 export default function AprenderPage() {
   const progress = useProgress();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   const lesson = useMemo(() => nextLesson(progress.lessons), [progress.lessons]);
   if (!mounted) return null;
 

@@ -1,8 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Circle, Clock, Play } from "lucide-react";
 import { lessonsOfUnit, levelById, unitById } from "@/data/curriculum";
 import { useProgress } from "@/stores/progress";
@@ -13,8 +13,7 @@ export default function UnidadPage() {
   const { unitId } = useParams<{ unitId: string }>();
   const unit = unitById(unitId);
   const lessons = useProgress((s) => s.lessons);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return null;
 
   if (!unit) {

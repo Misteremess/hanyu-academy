@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useClientSnapshot, useMounted } from "@/lib/use-mounted";
 import {
   ArrowRight,
   Award,
@@ -37,11 +38,12 @@ export default function DashboardPage() {
   const progress = useProgress();
   const settings = useSettings();
   const [customize, setCustomize] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
+  const hour = useClientSnapshot(() => new Date().getHours(), 12);
 
-  useEffect(() => setMounted(true), []);
   useEffect(() => {
-    progress.unlockAchievements();
+    const t = setTimeout(() => progress.unlockAchievements(), 0);
+    return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -62,7 +64,6 @@ export default function DashboardPage() {
 
   if (!mounted) return null;
 
-  const hour = new Date().getHours();
   const greeting = hour < 6 ? "Buenas noches" : hour < 13 ? "Buenos días" : hour < 21 ? "Buenas tardes" : "Buenas noches";
   const firstName = user?.displayName?.split(" ")[0] ?? "estudiante";
   const goalPct = Math.min(100, ((today?.minutes ?? 0) / settings.dailyGoalMin) * 100);

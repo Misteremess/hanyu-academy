@@ -34,6 +34,7 @@ import { useProgress } from "@/stores/progress";
 import { useSettings } from "@/stores/settings";
 import { cn } from "@/lib/utils";
 import { Spinner } from "@/components/ui";
+import { OfflineBanner } from "@/components/app/offline-banner";
 
 interface NavItem {
   href: string;
@@ -114,7 +115,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     }
   }, [loading, user, onboarding.completed, inOnboarding, router]);
 
-  useEffect(() => setMoreOpen(false), [pathname]);
+  // Close the mobile sheet whenever the route changes (state adjusted during render).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMoreOpen(false);
+  }
 
   if (loading || !user) {
     return (
@@ -130,6 +136,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-bg">
+      <OfflineBanner />
       {/* Desktop sidebar */}
       {!focusMode && (
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-line bg-raised lg:flex">

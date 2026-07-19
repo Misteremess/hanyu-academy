@@ -1,7 +1,7 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { Lock } from "lucide-react";
 import { COURSE, LEVELS, LESSONS, UNITS } from "@/data/curriculum";
 import { useProgress } from "@/stores/progress";
@@ -9,8 +9,7 @@ import { Badge, Card, ProgressBar, SectionHeader } from "@/components/ui";
 
 export default function ProgramaPage() {
   const lessons = useProgress((s) => s.lessons);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return null;
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { useProgress } from "@/stores/progress";
@@ -84,9 +84,7 @@ export default function OnboardingPage() {
   const onboarding = useProgress((s) => s.onboarding);
   const setOnboarding = useProgress((s) => s.setOnboarding);
   const settings = useSettings();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return null;
 
   const step = Math.min(onboarding.step, STEPS.length - 1);

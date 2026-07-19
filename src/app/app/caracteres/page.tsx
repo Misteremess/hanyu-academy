@@ -1,7 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { CHARACTERS } from "@/data/characters";
 import { useProgress } from "@/stores/progress";
@@ -12,8 +13,7 @@ export default function CaracteresPage() {
   const srs = useProgress((s) => s.srs);
   const [query, setQuery] = useState("");
   const [radical, setRadical] = useState("all");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   const radicals = useMemo(() => [...new Set(CHARACTERS.map((c) => c.radical))].sort(), []);
 

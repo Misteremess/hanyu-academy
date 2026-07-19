@@ -1,8 +1,9 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, Brain, Check, Volume2, X } from "lucide-react";
 import { grammarById, GRAMMAR_POINTS } from "@/data/grammar";
 import { useProgress } from "@/stores/progress";
@@ -17,8 +18,7 @@ export default function GrammarDetailPage() {
   const progress = useProgress();
   const settings = useSettings();
   const [tab, setTab] = useState("simple");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return null;
 
   if (!point) {

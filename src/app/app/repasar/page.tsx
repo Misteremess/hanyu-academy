@@ -1,7 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Brain, Eye, Plus, Volume2 } from "lucide-react";
 import { useProgress } from "@/stores/progress";
 import { useSettings } from "@/stores/settings";
@@ -93,8 +94,7 @@ export default function RepasarPage() {
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [results, setResults] = useState<SrsGrade[]>([]);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   const due = useMemo(() => dueCards(progress.srs), [progress.srs]);
   const allCards = Object.values(progress.srs);

@@ -1,8 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
 import { ArrowLeft, Bookmark, BookmarkCheck, Brain, Volume2 } from "lucide-react";
 import { vocabById, VOCABULARY } from "@/data/vocabulary";
 import { CHARACTERS } from "@/data/characters";
@@ -10,15 +10,14 @@ import { useProgress } from "@/stores/progress";
 import { useSettings } from "@/stores/settings";
 import { speak } from "@/lib/audio";
 import { masteryLabel } from "@/lib/srs";
-import { Badge, Button, Card, EmptyState, HskBadge, PinyinText, SectionHeader, Textarea } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, HskBadge, PinyinText, Textarea } from "@/components/ui";
 
 export default function WordDetailPage() {
   const { wordId } = useParams<{ wordId: string }>();
   const word = vocabById(wordId);
   const progress = useProgress();
   const settings = useSettings();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   if (!mounted) return null;
 
   if (!word) {

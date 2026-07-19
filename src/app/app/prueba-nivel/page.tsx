@@ -1,5 +1,6 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, Ear, Volume2, XCircle } from "lucide-react";
@@ -106,8 +107,7 @@ export default function PruebaNivelPage() {
   const [finished, setFinished] = useState(false);
   const [result, setResult] = useState<PlacementResult | null>(null);
   const usedIds = useRef(new Set<string>());
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   const options = useMemo(() => (current ? shuffle(current.options ?? []) : []), [current]);
 

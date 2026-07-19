@@ -6,7 +6,7 @@ import { speak } from "@/lib/audio";
 import { useProgress } from "@/stores/progress";
 import { useSettings } from "@/stores/settings";
 import { cn } from "@/lib/utils";
-import { HskBadge, PinyinText } from "@/components/ui";
+import { PinyinText } from "@/components/ui";
 
 export function VocabCard({ word, compact }: { word: VocabWord; compact?: boolean }) {
   const audioRate = useSettings((s) => s.audioRate);

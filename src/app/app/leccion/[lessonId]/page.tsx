@@ -1,7 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -29,16 +30,13 @@ import { HanziPractice } from "@/components/app/hanzi-practice";
 
 export default function LessonPage() {
   const { lessonId } = useParams<{ lessonId: string }>();
-  const router = useRouter();
   const lesson = lessonById(lessonId);
   const progress = useProgress();
   const settings = useSettings();
   const [showNotes, setShowNotes] = useState(false);
   const [exerciseResults, setExerciseResults] = useState<Record<string, boolean>>({});
   const [finished, setFinished] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   useEffect(() => {
     if (lesson) progress.startLesson(lesson.id);
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Eraser, Eye, Pencil, Play, RotateCcw } from "lucide-react";
+import { Eye, Pencil, Play } from "lucide-react";
 import type HanziWriter from "hanzi-writer";
 import { Button } from "@/components/ui";
-import { cn } from "@/lib/utils";
 
 type Mode = "watch" | "guided" | "memory";
 
@@ -65,10 +64,13 @@ export function HanziPractice({ char, size = 240, onQuizComplete }: Props) {
     if (!writer) return;
     setMode(memoryMode ? "memory" : "guided");
     setStatus(memoryMode ? "Escribe el carácter de memoria, sin guía." : "Sigue la guía y traza cada trazo en orden.");
-    if (memoryMode) writer.hideCharacter();
-    else writer.showCharacter();
+    if (memoryMode) {
+      writer.hideCharacter();
+      writer.hideOutline();
+    } else {
+      writer.showOutline();
+    }
     writer.quiz({
-      showOutline: !memoryMode,
       onComplete: (summary) => {
         const mistakes = summary.totalMistakes;
         setStatus(

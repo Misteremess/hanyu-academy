@@ -1,7 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { LayoutGrid, List, Search } from "lucide-react";
 import { VOCABULARY } from "@/data/vocabulary";
 import { useProgress } from "@/stores/progress";
@@ -19,8 +20,7 @@ export default function VocabularioPage() {
   const [tag, setTag] = useState("all");
   const [tab, setTab] = useState("all");
   const [view, setView] = useState<View>("cards");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   const tags = useMemo(() => [...new Set(VOCABULARY.flatMap((w) => w.tags))].sort(), []);
 

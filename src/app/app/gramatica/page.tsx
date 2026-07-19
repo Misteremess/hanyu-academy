@@ -1,7 +1,8 @@
 "use client";
 
+import { useMounted } from "@/lib/use-mounted";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { GRAMMAR_POINTS } from "@/data/grammar";
 import { useProgress } from "@/stores/progress";
@@ -13,8 +14,7 @@ export default function GramaticaPage() {
   const [query, setQuery] = useState("");
   const [hsk, setHsk] = useState("all");
   const [difficulty, setDifficulty] = useState("all");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
